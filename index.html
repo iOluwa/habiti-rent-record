@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habiti Rent Record</title>
+<meta name="description" content="Claim your rent relief through payroll. Habiti verifies your tenancy once and gives your employer a record payroll can rely on. Try the demo and join the pilot.">
+<meta property="og:title" content="Habiti Verified Rent Record">
+<meta property="og:description" content="Rent relief through payroll, without the paperwork chase. Try the 3-minute demo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5d63'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='20' fill='white' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+<script src="analytics.js"></script>
+<style>
+.hero{background:linear-gradient(180deg,var(--tealbg),var(--bg))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(36px,5.4vw,62px)}
+.hero .lead{font-size:18px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.calc .big{color:var(--teal)}
+.calc input{font-size:20px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);counter-reset:s;list-style:none;padding:0;margin:28px 0 0}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{border-top:3px solid var(--teal);padding-top:14px}
+.steps li::before{counter-increment:s;content:counter(s);font-family:"Libre Caslon Text",serif;font-size:40px;color:var(--teal);display:block;line-height:1;margin-bottom:8px}
+.steps h3{font-size:22px;margin-bottom:6px}
+.aud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:28px}
+@media(max-width:760px){.aud{grid-template-columns:minmax(0,1fr)}}
+.aud article{border:1px solid var(--rule);border-radius:10px;padding:clamp(20px,3vw,32px);background:var(--paper);display:flex;flex-direction:column;gap:12px}
+.aud h3{font-size:26px}
+.aud ul{margin:0;padding-left:20px}.aud li{margin:4px 0}
+.aud .btn{align-self:flex-start;margin-top:auto}
+.honest{background:var(--amber);border-radius:10px;padding:clamp(20px,3vw,32px)}
+.honest h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px}
+details{border-top:1px solid var(--rule);padding:14px 0}details:last-child{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details p{color:var(--mute);margin:10px 0 0;max-width:70ch}
+h2.sec{font-size:clamp(28px,3.6vw,40px)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Habiti<small>Verified Rent Record</small></a>
+<nav aria-label="Main"><a href="#how">How it works</a><a href="#who">Employees and employers</a><a href="#faq">Questions</a><a class="pill" href="app.html" data-cta="nav">Try the demo</a></nav></div></header>
+
+<main>
+<section class="band hero"><div class="wrap">
+<div>
+<p class="sub" style="font-weight:600;color:var(--teal);letter-spacing:.04em;text-transform:uppercase">Now recruiting pilot companies in Lagos and Abuja</p>
+<h1>Claim your rent relief through payroll, without the paperwork chase.</h1>
+<p class="lead">Since January 2026, employees can deduct 20 per cent of their annual rent, up to NGN 500,000, from taxable income, if their employer has proof of the tenancy. Habiti checks the documents once and gives payroll a verified record it can rely on.</p>
+<div class="ctas"><a class="btn" href="app.html" data-cta="hero">Try the 3-minute demo</a><a class="btn ghost" href="#join">Join the pilot</a></div>
+</div>
+<div class="cert calc" aria-labelledby="calc-h">
+<span class="seal submitted">Quick estimate</span>
+<h2 id="calc-h" style="margin-top:12px">What is your rent relief?</h2>
+<label for="rent">Annual rent (NGN)</label><input id="rent" inputmode="numeric" placeholder="e.g. 2,400,000" autocomplete="off">
+<p class="sub" style="margin:14px 0 4px">Rent relief this tax year</p>
+<div class="big" id="rel">NGN 0</div>
+<p class="sub" id="save" style="margin:10px 0 0">20% of annual rent, capped at NGN 500,000. Enter your rent to see roughly how much less tax that means.</p>
+</div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+<h2 class="sec">How it works</h2>
+<p class="lead">One check, one record, used every payroll run.</p>
+<ol class="steps">
+<li><h3>Submit once</h3><p>The employee adds their tenancy agreement, proof of rent payment and a photo of the home, and agrees what their employer may see.</p></li>
+<li><h3>Habiti verifies</h3><p>A reviewer checks identity, lease, tenancy dates and payment against a fixed checklist, then issues a Rent Record with a verification code.</p></li>
+<li><h3>Payroll applies it</h3><p>HR sees only verified records and the fields each employee agreed to share, and copies them straight into payroll. Auditors can check any code.</p></li>
+</ol>
+</div></section>
+
+<section class="band" id="who" style="background:var(--tealbg)"><div class="wrap">
+<h2 class="sec">Built for both sides of payroll</h2>
+<div class="aud">
+<article><span class="seal submitted" style="align-self:flex-start">Employees and tenants</span><h3>Get the relief you are owed</h3>
+<ul><li>Submit your documents once, not every time HR asks.</li><li>You choose whether your address is shared.</li><li>A record you can reuse if you change jobs.</li></ul>
+<a class="btn" data-form="employee" data-where="who" href="#join">Join as an employee</a></article>
+<article><span class="seal submitted" style="align-self:flex-start">HR, payroll and finance</span><h3>Apply rent relief with confidence</h3>
+<ul><li>No chasing or checking leases and receipts in-house.</li><li>A clean register and CSV ready for each payroll run.</li><li>A verification code behind every figure, for audit.</li></ul>
+<a class="btn" data-form="employer" data-where="who" href="#join">Join as an employer</a></article>
+</div>
+</div></section>
+
+<section class="band" id="join"><div class="wrap">
+<div class="honest">
+<h2>This is an early test, and we want your view</h2>
+<p style="max-width:70ch;margin:0 0 16px">The demo is a working prototype with made-up companies and people. Nothing you type in it leaves your browser, so please use invented details, not your real NIN or documents. We are looking for a small number of employers and their staff to pilot the real service with us, free of charge, over the next few weeks.</p>
+<div class="ctas"><a class="btn" href="app.html" data-cta="join">Try the demo</a><a class="btn ghost" data-form="employer" data-where="join" href="#join">I work in HR or payroll</a><a class="btn ghost" data-form="employee" data-where="join" href="#join">I rent and I am employed</a></div>
+</div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap" style="max-width:860px">
+<h2 class="sec" style="margin-bottom:18px">Questions</h2>
+<details><summary>Is the demo safe to try?</summary><p>Yes. The demo saves only in your own browser and sends no form data anywhere. It does count anonymous usage, such as which steps people complete, so we can improve it. Please do not enter real identity numbers or upload real documents.</p></details>
+<details><summary>Who checks the documents in the real service?</summary><p>During the pilot, a Habiti reviewer checks every submission by hand against a fixed checklist, the same one you can try in the demo's Reviewer view.</p></details>
+<details><summary>What will it cost?</summary><p>The pilot is free. Part of what we are testing is who should pay, and how much, once it runs for real. Tell us what would feel fair.</p></details>
+<details><summary>Does my employer need to sign up?</summary><p>Yes. The record is made for your employer's payroll team, so the pilot runs company by company. If you want your employer included, join as an employee and tell us where you work.</p></details>
+<details><summary>Who is behind Habiti?</summary><p>Habiti is being developed as a Lagos Business School MBA venture project focused on renting in Nigeria.</p></details>
+</div></section>
+</main>
+
+<footer class="band" style="padding-block:24px"><div class="wrap"><span>Habiti Verified Rent Record · early prototype</span><span>Demo data only. Anonymous usage is counted to improve the product; no cookies are set.</span></div></footer>
+
+<script>
+document.querySelectorAll('[data-cta]').forEach(a=>a.addEventListener('click',()=>track('demo_start_click',{where:a.dataset.cta})));
+const ngn=n=>'NGN '+Math.round(+n||0).toLocaleString('en-NG');
+const rent=document.getElementById('rent');
+let tracked=false;
+rent.addEventListener('input',()=>{
+  const r=+rent.value.replace(/[^\d]/g,'')||0, rel=Math.min(.2*r,500000);
+  document.getElementById('rel').textContent=ngn(rel);
+  document.getElementById('save').textContent=r
+    ? `That takes ${ngn(rel)} off your taxable income: roughly ${ngn(rel*.15)} to ${ngn(rel*.25)} less tax a year, depending on your tax band. An estimate, not tax advice.`
+    : '20% of annual rent, capped at NGN 500,000. Enter your rent to see roughly how much less tax that means.';
+});
+rent.addEventListener('blur',()=>{const n=+rent.value.replace(/[^\d]/g,'');if(n){rent.value=n.toLocaleString('en-NG');
+  if(!tracked){tracked=true;const b=n<1e6?'<1m':n<2e6?'1-2m':n<3e6?'2-3m':n<5e6?'3-5m':'5m+';track('calc_used',{rent_band:b})}}});
+track('landing_view');
+</script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habiti Rent Record Demo</title>
+<meta name="description" content="Try the Habiti Verified Rent Record: submit a tenancy as an employee, verify it as a reviewer, and see it in the employer's payroll register.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5d63'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='20' fill='white' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+<script src="analytics.js"></script>
+<style>
+.note{background:var(--amber);font-size:14px;padding:10px max(5vw,16px)}
+.note .wrap{display:flex;gap:10px 16px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.note button{background:none;border:1px solid var(--rule);border-radius:6px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:14px}
+.guide{border-bottom:1px solid var(--rule);padding:12px max(5vw,16px)}
+.guide ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px;max-width:1240px;margin-inline:auto}
+.guide a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:6px 14px 6px 6px;min-height:40px;font-size:14px}
+.guide a .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--tealbg);color:var(--teal);font-weight:700;font-size:13px}
+.guide a.done .n{background:var(--ok);color:#fff}
+.guide a.here{border-color:var(--teal);font-weight:600}
+.view{display:none}.view.on{display:block}
+.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:0;border-top:1px solid var(--rule);margin:0 0 18px;padding:14px 0 0}legend{font-weight:600;padding:0 8px 0 0}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:480px){.row2{grid-template-columns:minmax(0,1fr)}}
+.sticky{position:sticky;top:16px}@media(max-width:860px){.sticky{position:static}}
+.code{font-family:"Libre Caslon Text",serif;font-size:22px;letter-spacing:.04em;white-space:nowrap}
+.queue{border-top:1px solid var(--rule)}.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:12px 8px;cursor:pointer;min-height:56px}
+.q[aria-pressed=true]{background:var(--tealbg)}.q b{font-weight:600}.q span{font-size:13px;color:var(--mute)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.filters button{border:1px solid var(--rule);background:var(--paper);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer}
+.filters button[aria-pressed=true]{border-color:var(--teal);color:var(--teal);font-weight:600}
+.checks{list-style:none;padding:0;margin:14px 0}.checks li{border-top:1px solid var(--rule);padding:10px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 26px}@media(max-width:640px){.kpis{grid-template-columns:minmax(0,1fr)}}
+.kpi{border-top:3px solid var(--teal);padding:12px 0}.kpi .big{font-size:clamp(28px,4vw,40px)}.kpi div:first-child{color:var(--mute);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;justify-content:space-between}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+.next{display:none;margin-top:14px}.next.on{display:flex}
+.fb{margin-top:36px;border:2px dashed var(--teal);border-radius:10px;padding:clamp(18px,3vw,28px)}
+.fb h2{font-size:clamp(22px,3vw,28px);margin-bottom:6px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.opts button{border:1px solid var(--rule);background:var(--paper);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.opts button[aria-pressed=true]{border-color:var(--teal);background:var(--tealbg);color:var(--teal);font-weight:600}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Habiti<small>Verified Rent Record</small></a>
+<nav aria-label="Views"><a href="#submit">1 · Employee</a><a href="#review">2 · Reviewer</a><a href="#employer">3 · Employer</a><a href="#check">4 · Check a code</a></nav></div></header>
+<div class="note" role="note"><div class="wrap"><span><b>Demo sandbox.</b> Everything stays in this browser. Please use made-up details, not your real NIN or documents.</span><button type="button" id="reset">Reset demo</button></div></div>
+<nav class="guide" aria-label="Demo steps"><ol id="guide"></ol></nav>
+
+<main>
+<section class="view band" id="v-submit"><div class="wrap">
+<h1 style="font-size:clamp(30px,4vw,44px)">Get your rent verified for payroll</h1>
+<p class="lead">You are an employee. Submit your tenancy once; Habiti checks it and sends your employer a verified record. Short on time? Fill the form with sample details.</p>
+<div class="two">
+<form id="f" novalidate>
+<button class="btn ghost" type="button" id="sample" style="margin-bottom:8px">Fill with sample details</button>
+<fieldset><legend>You</legend>
+<label for="name">Full name</label><input id="name" required autocomplete="off">
+<div class="row2"><div><label for="staff">Staff ID</label><input id="staff" required autocomplete="off"></div>
+<div><label for="emp">Employer</label><select id="emp"></select></div></div>
+<label for="nin">National Identification Number <span class="hint">demo: type any 11 digits, not your real NIN</span></label><input id="nin" inputmode="numeric" maxlength="11" required autocomplete="off" placeholder="12345678901">
+</fieldset>
+<fieldset><legend>Your home</legend>
+<label for="addr">Address</label><input id="addr" required autocomplete="off">
+<div class="row2"><div><label for="area">Area</label><select id="area"></select></div>
+<div><label for="land">Landlord or managing agent</label><input id="land" required autocomplete="off"></div></div>
+</fieldset>
+<fieldset><legend>Rent and documents</legend>
+<div class="row2"><div><label for="rent">Annual rent (NGN)</label><input id="rent" inputmode="numeric" required autocomplete="off"></div>
+<div><label for="pref">Payment reference</label><input id="pref" required autocomplete="off"></div></div>
+<div class="row2"><div><label for="start">Tenancy start</label><input id="start" type="date" required></div>
+<div><label for="end">Tenancy end</label><input id="end" type="date" required></div></div>
+<p class="sub" style="margin:14px 0 4px">In the real service you would upload these. For the demo, tick the ones you could provide today.</p>
+<label class="chk"><input type="checkbox" id="d_lease"> I have a signed tenancy agreement</label>
+<label class="chk"><input type="checkbox" id="d_rcpt"> I have a receipt or bank transfer for the rent</label>
+<label class="chk"><input type="checkbox" id="d_photo"> I could take a location-stamped photo of the property</label>
+</fieldset>
+<fieldset><legend>Consent</legend>
+<label class="chk"><input type="checkbox" id="c1"> I consent to Habiti checking these documents and sharing my name, staff ID, rent, tenancy dates and verified status with my employer.</label>
+<label class="chk"><input type="checkbox" id="c2"> Also share my address with my employer (optional).</label>
+</fieldset>
+<button class="btn" type="submit">Submit for verification</button><div class="msg" id="fmsg" role="status"></div>
+<div class="next" id="next1"><a class="btn" href="#review">Next: verify it as the reviewer →</a></div>
+</form>
+<aside class="cert sticky" aria-label="Your record"><span class="seal draft" id="pseal">Draft, not yet submitted</span>
+<h2 style="margin-top:14px">Verified Rent Record</h2><div class="sub" id="pemp" style="margin:6px 0 18px">Employer not chosen</div>
+<div class="sub" style="margin:0 0 4px">Rent relief this tax year</div><div class="big" id="prel">NGN 0</div>
+<div class="sub" style="margin:6px 0 18px">20% of annual rent, capped at NGN 500,000</div>
+<dl id="pdl"></dl></aside>
+</div></div></section>
+
+<section class="view band" id="v-review"><div class="wrap">
+<h1 style="font-size:clamp(30px,4vw,44px)">Review queue</h1>
+<p class="lead">You are the Habiti reviewer. Open a submission, run the identity check, tick each document check, and issue the record. Issue stays locked until every required check passes.</p>
+<div class="two" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)">
+<div><div class="filters" role="group" aria-label="Filter"><button data-f="submitted" aria-pressed="true">To review</button><button data-f="issued" aria-pressed="false">Issued</button><button data-f="rejected" aria-pressed="false">Rejected</button><button data-f="all" aria-pressed="false">All</button></div>
+<div class="queue" id="queue"></div></div>
+<div id="file" class="cert"><p class="sub">Choose a submission from the queue.</p></div>
+</div></div></section>
+
+<section class="view band" id="v-employer"><div class="wrap">
+<div class="bar"><div><h1 style="font-size:clamp(30px,4vw,44px)">Rent relief register</h1>
+<p class="lead" style="margin-bottom:0">You are in HR or payroll. You see only verified records, and only the fields each employee agreed to share.</p></div>
+<div style="width:min(320px,100%)"><label for="emp2">Employer</label><select id="emp2"></select></div></div>
+<div class="kpis"><div class="kpi"><div>Staff with a verified record</div><div class="big" id="k1">0</div></div>
+<div class="kpi"><div>Annual rent verified</div><div class="big" id="k2">NGN 0</div></div>
+<div class="kpi"><div>Rent relief to apply this year</div><div class="big" id="k3">NGN 0</div></div></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Employee</th><th>Staff ID</th><th class="n">Annual rent</th><th>Tenancy</th><th class="n">Relief</th><th>Code</th></tr></thead><tbody id="reg"></tbody></table></div>
+<p class="sub" id="pend"></p>
+<div class="actions"><button class="btn ghost" id="copy">Copy for payroll (CSV)</button><a class="btn" href="#check">Next: check a code →</a><span class="msg" id="cmsg" role="status"></span></div>
+<div class="fb-slot"></div>
+</div></section>
+
+<section class="view band" id="v-check"><div class="wrap" style="max-width:760px">
+<h1 style="font-size:clamp(30px,4vw,44px)">Check a verification code</h1>
+<p class="lead">Anyone holding a record code, such as a tax officer or auditor, can confirm it is genuine without seeing the documents.</p>
+<form id="cf" class="row2" style="align-items:end"><div><label for="cc">Code</label><input id="cc" placeholder="HR-2026-XXXX-XXXX" autocomplete="off"></div><button class="btn" type="submit">Check</button></form>
+<div id="cres" style="margin-top:22px"></div>
+<div class="fb-slot"></div>
+</div></section>
+</main>
+
+<template id="fbt"><section class="fb" aria-label="Your feedback">
+<h2>You have seen the whole flow. What did you think?</h2>
+<p class="sub" style="margin:0">Two taps, anonymous.</p>
+<p style="margin:16px 0 0;font-weight:600">Which describes you best?</p>
+<div class="opts" data-q="role"><button>I rent and I am employed</button><button>I work in HR or payroll</button><button>Finance or tax</button><button>Other</button></div>
+<p style="margin:16px 0 0;font-weight:600">Would you use this for real?</p>
+<div class="opts" data-q="would_use"><button>Yes, now</button><button>Maybe</button><button>No</button></div>
+<p class="msg good" data-thanks hidden>Thank you. That helps a lot.</p>
+<div class="actions" style="margin-top:18px"><a class="btn" data-form="employer" data-where="app_fb">Pilot it at my company</a><a class="btn ghost" data-form="employee" data-where="app_fb">Join as an employee</a><a class="btn ghost" data-form="feedback" data-where="app_fb">Tell us more (2 min)</a></div>
+</section></template>
+
+<footer class="band" style="padding-block:24px"><div class="wrap"><a href="index.html">← About Habiti Rent Record</a><span>Demo companies and people are invented. The NIN check is simulated.</span></div></footer>
+
+<script>
+{
+const EMPLOYERS=['Lagoon Foods Ltd (demo)','Eko Energy Services Ltd (demo)','Harbour Logistics Ltd (demo)'];
+const AREAS=['Lekki, Ajah or Ibeju-Lekki','Ikeja, GRA, Maryland or Ogba','Yaba, Surulere or Ebute-Metta','Gbagada, Ogudu, Ketu or Ojota','Victoria Island or Ikoyi','Festac, Amuwo-Odofin or Ojo','Abuja: Wuse, Garki or Maitama','Another area'];
+const CHECKS=[['id','Identity matches the NIN (run the check)',1],['lease','Lease names the employee as tenant and matches the address',1],['term','Tenancy covers the tax year being claimed',1],['pay','Payment evidence matches the rent; payee matches the landlord',1],['photo','Property confirmed by location-stamped photo',1],['badge','Landlord confirmed by e-signature (optional badge)',0]];
+const DOCS={lease:'Tenancy agreement',rcpt:'Rent receipt',photo:'Property photo'};
+const SAMPLE=[
+ {ref:'R1',name:'Adaeze Okafor',staff:'LF-0412',emp:EMPLOYERS[0],area:AREAS[0],addr:'14 Admiralty Way, Lekki Phase 1',land:'Mrs B. Adebayo',rent:3200000,start:'2026-03-01',end:'2027-02-28',pref:'TRF-88213',ninLast:'417',ninOk:true,docs:{lease:1,rcpt:1,photo:1},shareAddr:true,status:'issued',checks:{id:1,lease:1,term:1,pay:1,photo:1,badge:1},code:'HR-2026-7K3Q-9DMX',issued:'2026-12-02',created:1764600000000,sample:1},
+ {ref:'R2',name:'Tunde Bakare',staff:'LF-0188',emp:EMPLOYERS[0],area:AREAS[2],addr:'7 Herbert Macaulay Way, Yaba',land:'Ojo Properties',rent:1500000,start:'2026-01-15',end:'2027-01-14',pref:'TRF-55120',ninLast:'092',ninOk:true,docs:{lease:1,rcpt:1,photo:1},shareAddr:false,status:'issued',checks:{id:1,lease:1,term:1,pay:1,photo:1,badge:0},code:'HR-2026-4PWA-2LTC',issued:'2026-12-03',created:1764610000000,sample:1},
+ {ref:'R3',name:'Fatima Bello',staff:'EE-2231',emp:EMPLOYERS[1],area:AREAS[1],addr:'3 Oduduwa Crescent, Ikeja GRA',land:'Alhaji S. Lawal',rent:2800000,start:'2026-06-01',end:'2027-05-31',pref:'TRF-77301',ninLast:'655',ninOk:true,docs:{lease:1,rcpt:1,photo:1},shareAddr:false,status:'submitted',checks:{},created:1764900000000,sample:1},
+ {ref:'R4',name:'Chinedu Eze',staff:'LF-0977',emp:EMPLOYERS[0],area:AREAS[3],addr:'22 Diya Street, Gbagada',land:'Mr K. Nwachukwu',rent:1200000,start:'2026-09-01',end:'2027-08-31',pref:'TRF-10988',ninLast:'338',ninOk:true,docs:{lease:1,rcpt:0,photo:1},shareAddr:false,status:'submitted',checks:{},created:1764950000000,sample:1}];
+const STORE='habiti-demo-v1',GSTORE='habiti-guide-v1',FSTORE='habiti-fb-v1';
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ngn=n=>'NGN '+Math.round(+n||0).toLocaleString('en-NG');
+const relief=r=>Math.min(0.2*(+r||0),500000);
+const band=n=>n<1e6?'<1m':n<2e6?'1-2m':n<3e6?'2-3m':n<5e6?'3-5m':'5m+';
+const fdate=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>iso(new Date());
+let records=load(STORE,null)||SAMPLE.map(r=>({...r}));
+let guide=load(GSTORE,{}),fb=load(FSTORE,{});
+let sel=null,filt='submitted';
+const fill=(el,arr)=>el.innerHTML=arr.map(x=>`<option>${esc(x)}</option>`).join('');
+fill($('#emp'),EMPLOYERS);fill($('#emp2'),EMPLOYERS);fill($('#area'),AREAS);
+
+// guided steps
+const STEPS=[['submit','Submit as an employee','submitted'],['review','Verify as the reviewer','issued'],['employer','See it as payroll','employer'],['check','Check the code','checked']];
+function step(k){if(guide[k])return;guide[k]=Date.now();keep(GSTORE,guide);track('step_'+k);
+ if(STEPS.every(s=>guide[s[2]]))track('demo_completed');renderGuide()}
+function renderGuide(){const cur=(location.hash||'#submit').slice(1);
+ $('#guide').innerHTML=STEPS.map(([v,t,k],i)=>`<li><a href="#${v}" class="${guide[k]?'done':''} ${cur===v?'here':''}" ${cur===v?'aria-current="step"':''}><span class="n">${guide[k]?'✓':i+1}</span>${esc(t)}</a></li>`).join('')}
+
+function route(){const v=(location.hash||'#submit').slice(1);const ok=['submit','review','employer','check'].includes(v)?v:'submit';
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));
+ document.querySelectorAll('.top nav a').forEach(a=>{if(a.getAttribute('href')==='#'+ok)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ track('view_'+ok);if(ok==='employer'&&guide.issued)step('employer');
+ render();window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+// employee form
+function preview(){const r=+($('#rent').value.replace(/[^\d]/g,''))||0;$('#prel').textContent=ngn(relief(r));$('#pemp').textContent=$('#emp').value;
+ const rows=[['Employee',$('#name').value||'—'],['Staff ID',$('#staff').value||'—'],['Annual rent',r?ngn(r):'—'],['Tenancy',$('#start').value&&$('#end').value?fdate($('#start').value)+' to '+fdate($('#end').value):'—'],['Landlord',$('#land').value||'—'],['Address',$('#c2').checked?($('#addr').value||'—'):'Not shared with employer']];
+ $('#pdl').innerHTML=rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}
+$('#f').addEventListener('input',preview);
+$('#rent').addEventListener('blur',e=>{const n=+e.target.value.replace(/[^\d]/g,'');if(n)e.target.value=n.toLocaleString('en-NG')});
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+$('#sample').addEventListener('click',()=>{
+ const first=pick(['Ngozi','Kemi','Ibrahim','Segun','Amaka','Yusuf','Funmi','Obinna']),last=pick(['Adeyemi','Okeke','Musa','Balogun','Nwosu','Lawal','Ogunleye']);
+ const s=new Date();s.setMonth(s.getMonth()-pick([1,2,3,4,5]),1);const e=new Date(s);e.setFullYear(e.getFullYear()+1);e.setDate(e.getDate()-1);
+ const v={name:first+' '+last,staff:pick(['LF','EE','HL'])+'-'+(1000+Math.floor(Math.random()*8999)),nin:String(Math.floor(1e10+Math.random()*8.9e10)),addr:(2+Math.floor(Math.random()*40))+' '+pick(['Allen Avenue','Bode Thomas Street','Ogunlana Drive','Ajose Adeogun Street','Isaac John Street']),land:pick(['Mr T. Akande','Prime Homes Ltd','Mrs O. Eze','Alhaji R. Bello']),rent:pick([900000,1500000,2200000,2800000,3500000,4500000]).toLocaleString('en-NG'),pref:'TRF-'+(10000+Math.floor(Math.random()*89999)),start:iso(s),end:iso(e)};
+ for(const k in v)$('#'+k).value=v[k];$('#emp').selectedIndex=Math.floor(Math.random()*EMPLOYERS.length);$('#area').selectedIndex=Math.floor(Math.random()*7);
+ ['d_lease','d_rcpt','d_photo','c1'].forEach(id=>$('#'+id).checked=true);preview();track('sample_filled')});
+$('#f').addEventListener('submit',e=>{e.preventDefault();const m=$('#fmsg');m.className='msg bad';
+ const req=['name','staff','nin','addr','land','rent','pref','start','end'];const miss=req.filter(k=>!$('#'+k).value.trim());
+ if(miss.length){m.textContent='Please complete: '+miss.map(k=>$('label[for='+k+']').childNodes[0].textContent.trim()).join(', ')+'.';track('submit_error',{reason:'missing'});return}
+ const nin=$('#nin').value.replace(/\D/g,'');if(nin.length!==11){m.textContent='The NIN must be 11 digits (any made-up digits work in the demo).';track('submit_error',{reason:'nin'});return}
+ if($('#end').value<=$('#start').value){m.textContent='The tenancy must end after it starts.';track('submit_error',{reason:'dates'});return}
+ if(!$('#c1').checked){m.textContent='Please tick the consent box to continue.';track('submit_error',{reason:'consent'});return}
+ const docs={lease:+$('#d_lease').checked,rcpt:+$('#d_rcpt').checked,photo:+$('#d_photo').checked};
+ const rec={ref:'R'+Date.now().toString(36).toUpperCase(),name:$('#name').value.trim(),staff:$('#staff').value.trim(),emp:$('#emp').value,area:$('#area').value,addr:$('#addr').value.trim(),land:$('#land').value.trim(),
+  rent:+$('#rent').value.replace(/[^\d]/g,''),start:$('#start').value,end:$('#end').value,pref:$('#pref').value.trim(),ninLast:nin.slice(-3),ninOk:!/^(\d)\1+$/.test(nin),
+  docs,shareAddr:$('#c2').checked,status:'submitted',checks:{},created:Date.now()};
+ save(rec);sel=rec.ref;filt='submitted';
+ track('submitted',{rent_band:band(rec.rent),area:rec.area,share_addr:rec.shareAddr,has_lease:docs.lease,has_receipt:docs.rcpt,has_photo:docs.photo});step('submitted');
+ m.className='msg good';m.textContent='Submitted. Reference '+rec.ref+'. Your employer sees it only once it is verified.';
+ $('#pseal').className='seal submitted';$('#pseal').textContent='Submitted, reference '+rec.ref;$('#next1').classList.add('on');$('#f').reset();preview()});
+
+function save(rec){const i=records.findIndex(r=>r.ref===rec.ref);i<0?records.push(rec):records[i]=rec;keep(STORE,records)}
+
+// reviewer
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{filt=b.dataset.f;renderQueue()}));
+function renderQueue(){document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===filt));
+ const list=records.filter(r=>filt==='all'||r.status===filt).sort((a,b)=>b.created-a.created);
+ $('#queue').innerHTML=list.length?list.map(r=>`<button class="q" data-ref="${esc(r.ref)}" aria-pressed="${r.ref===sel}"><b>${esc(r.name)}${r.sample?'':' <span class="tag">· yours</span>'}</b><span class="seal ${esc(r.status)}">${esc(r.status)}</span><span>${esc(r.emp)}</span><span>${esc(ngn(r.rent))}</span></button>`).join(''):'<p class="sub" style="padding:12px 8px">Nothing here.</p>';
+ $('#queue').querySelectorAll('.q').forEach(b=>b.addEventListener('click',()=>{sel=b.dataset.ref;renderQueue();renderFile();track('review_opened')}))}
+function renderFile(){const r=records.find(x=>x.ref===sel);const box=$('#file');if(!r){box.innerHTML='<p class="sub">Choose a submission from the queue.</p>';return}
+ const ch=r.checks||{},docs=r.docs||{};const done=CHECKS.filter(c=>c[2]).every(c=>ch[c[0]]);const ro=r.status!=='submitted';
+ box.innerHTML=`<span class="seal ${esc(r.status)}">${esc(r.status==='issued'?'Issued '+fdate(r.issued):r.status==='rejected'?'Rejected':'Awaiting review')}</span>
+ <h2 style="margin-top:12px">${esc(r.name)}</h2><div class="sub" style="margin:6px 0 18px">${esc(r.emp)} · staff ID ${esc(r.staff)} · reference ${esc(r.ref)}</div>
+ <dl><dt>Address</dt><dd>${esc(r.addr)}, ${esc(r.area)}</dd><dt>Landlord</dt><dd>${esc(r.land)}</dd><dt>Annual rent</dt><dd>${esc(ngn(r.rent))}</dd>
+ <dt>Tenancy</dt><dd>${esc(fdate(r.start))} to ${esc(fdate(r.end))}</dd><dt>Payment ref.</dt><dd>${esc(r.pref)}</dd><dt>NIN</dt><dd>ending ${esc(r.ninLast)}</dd>
+ <dt>Documents</dt><dd>${Object.entries(DOCS).map(([k,t])=>docs[k]?esc(t):`<span style="color:var(--warn)">${esc(t)} missing</span>`).join(' · ')}</dd></dl>
+ ${r.status==='issued'?`<div class="sub">Verification code</div><div class="code">${esc(r.code)}</div><div class="sub">Rent relief ${esc(ngn(relief(r.rent)))} a year</div>
+   <div class="actions"><a class="btn" href="#employer" id="toemp">Next: see it as payroll →</a></div>`:''}
+ <ul class="checks">${CHECKS.map(([k,t,req])=>`<li><label class="chk"><input type="checkbox" data-k="${k}" ${ch[k]?'checked':''} ${ro||k==='id'?'disabled':''}> <span>${esc(t)}${req?'':' <span class="tag">optional</span>'}</span></label></li>`).join('')}</ul>
+ ${ro?(r.reason?`<p class="msg bad">Reason: ${esc(r.reason)}</p>`:''):`<div class="actions"><button class="btn ghost" id="ninb">Run NIN check</button><button class="btn" id="iss" ${done?'':'disabled'}>Issue record</button><button class="btn ghost" id="rej">Reject</button></div>
+ <p class="sub" style="margin:8px 0 0">${done?'All required checks pass.':'Issue unlocks when every required check is ticked. A missing document should be rejected with a reason.'}</p>
+ <label for="why">Reason, if rejecting</label><input id="why"><div class="msg" role="status" id="rmsg"></div>`}`;
+ const te=$('#toemp');if(te)te.addEventListener('click',()=>{$('#emp2').value=r.emp});
+ if(ro)return;
+ box.querySelectorAll('input[data-k]').forEach(i=>i.addEventListener('change',()=>{save({...r,checks:{...ch,[i.dataset.k]:i.checked?1:0}});renderFile()}));
+ $('#ninb').addEventListener('click',()=>{const m=$('#rmsg');m.className='msg';m.textContent='Checking with the identity provider (simulated)…';track('nin_check');
+  setTimeout(()=>{if(r.ninOk){save({...r,checks:{...ch,id:1}});renderFile();$('#rmsg').className='msg good';$('#rmsg').textContent='NIN matches the name given (simulated).'}else{m.className='msg bad';m.textContent='No match for this NIN (simulated). Reject or ask the employee to correct it.'}},700)});
+ $('#iss').addEventListener('click',()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',rnd=n=>Array.from(crypto.getRandomValues(new Uint32Array(n)),x=>a[x%a.length]).join('');
+  save({...r,status:'issued',code:`HR-${new Date().getFullYear()}-${rnd(4)}-${rnd(4)}`,issued:today()});$('#emp2').value=r.emp;track('issued',{own:!r.sample});step('issued');renderFile();renderQueue()});
+ $('#rej').addEventListener('click',()=>{const why=$('#why').value.trim();if(!why){$('#rmsg').className='msg bad';$('#rmsg').textContent='Give a reason so the employee knows what to fix.';return}
+  save({...r,status:'rejected',reason:why});track('rejected',{own:!r.sample});renderFile();renderQueue()})}
+
+// employer
+let csv='';
+function renderEmployer(){const e=$('#emp2').value;const mine=records.filter(r=>r.emp===e);const ok=mine.filter(r=>r.status==='issued').sort((a,b)=>a.name.localeCompare(b.name));
+ $('#k1').textContent=ok.length;$('#k2').textContent=ngn(ok.reduce((s,r)=>s+r.rent,0));$('#k3').textContent=ngn(ok.reduce((s,r)=>s+relief(r.rent),0));
+ $('#reg').innerHTML=ok.length?ok.map(r=>`<tr><td>${esc(r.name)}${r.shareAddr?`<br><span class="tag">${esc(r.addr)}</span>`:''}${(r.checks||{}).badge?' <span class="tag">· landlord confirmed</span>':''}</td><td>${esc(r.staff)}</td><td class="n">${esc(ngn(r.rent))}</td><td>${esc(fdate(r.start))} to ${esc(fdate(r.end))}</td><td class="n">${esc(ngn(relief(r.rent)))}</td><td><span style="white-space:nowrap">${esc(r.code)}</span></td></tr>`).join(''):'<tr><td colspan="6" style="color:var(--mute)">No verified records yet for this employer.</td></tr>';
+ const p=mine.filter(r=>r.status==='submitted').length;$('#pend').textContent=p?`${p} submission${p>1?'s are':' is'} in review. Details stay hidden until verified.`:'';
+ csv=['employee,staff_id,annual_rent_ngn,tenancy_start,tenancy_end,relief_ngn,code'].concat(ok.map(r=>[r.name,r.staff,r.rent,r.start,r.end,relief(r.rent),r.code].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(','))).join('\n')}
+$('#emp2').addEventListener('change',renderEmployer);
+$('#copy').addEventListener('click',async()=>{track('csv_copied');try{await navigator.clipboard.writeText(csv);$('#cmsg').className='msg good';$('#cmsg').textContent='Copied. Paste into your payroll sheet.'}catch(e){$('#cmsg').className='msg bad';$('#cmsg').textContent='Copy was blocked by the browser.'}});
+
+// check
+$('#cf').addEventListener('submit',e=>{e.preventDefault();const c=$('#cc').value.trim().toUpperCase();const r=records.find(x=>x.status==='issued'&&(x.code||'').toUpperCase()===c);
+ if(c){track('code_checked',{found:!!r});if(r)step('checked')}
+ $('#cres').innerHTML=!c?'':r?`<div class="cert"><span class="seal issued">Genuine record</span><h2 style="margin-top:12px">${esc(r.name.split(' ').map(w=>w[0]+'.').join(' '))}</h2><div class="sub" style="margin:6px 0 18px">${esc(r.emp)}</div><dl><dt>Issued</dt><dd>${esc(fdate(r.issued))}</dd><dt>Tenancy</dt><dd>${esc(fdate(r.start))} to ${esc(fdate(r.end))}</dd><dt>Code</dt><dd>${esc(r.code)}</dd></dl></div>`:`<p class="msg bad">No record matches ${esc(c)}. Check the code and try again.</p>`;
+ renderFeedback()});
+// prefill the code box with the latest issued code, so testers can try it
+function prefillCode(){if($('#cc').value)return;const r=records.filter(x=>x.status==='issued').sort((a,b)=>(b.issued||'').localeCompare(a.issued||'')||b.created-a.created)[0];if(r)$('#cc').placeholder=r.code+'  (try this one)'}
+
+// feedback: shown once the tester reaches payroll or the code check
+function renderFeedback(){const show=guide.issued||guide.employer||guide.checked;
+ document.querySelectorAll('.fb-slot').forEach(slot=>{
+  if(!show){slot.innerHTML='';return}if(slot.firstChild)return;
+  slot.appendChild($('#fbt').content.cloneNode(true));
+  slot.querySelectorAll('[data-form]').forEach(a=>{const url=formLink(a.dataset.form);if(url){a.href=url;if(!url.startsWith('mailto:')){a.target='_blank';a.rel='noopener'}}else{a.setAttribute('aria-disabled','true');a.title='Sign-up opens soon';a.style.opacity='.55'}
+   a.addEventListener('click',()=>track('cta_click',{kind:a.dataset.form,where:a.dataset.where,role:fb.role||'',would_use:fb.would_use||''}))});
+  slot.querySelectorAll('.opts').forEach(g=>g.querySelectorAll('button').forEach(b=>{b.type='button';
+   b.addEventListener('click',()=>{fb[g.dataset.q]=b.textContent;keep(FSTORE,fb);track('feedback_answer',{question:g.dataset.q,answer:b.textContent});syncFb()})}))});
+ syncFb()}
+function syncFb(){document.querySelectorAll('.fb .opts').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',fb[g.dataset.q]===b.textContent)));
+ document.querySelectorAll('[data-thanks]').forEach(t=>t.hidden=!(fb.role&&fb.would_use))}
+
+$('#reset').addEventListener('click',()=>{if(!confirm('Start the demo again with the sample records?'))return;
+ records=SAMPLE.map(r=>({...r}));guide={};sel=null;filt='submitted';keep(STORE,records);keep(GSTORE,guide);
+ $('#f').reset();$('#fmsg').textContent='';$('#next1').classList.remove('on');$('#pseal').className='seal draft';$('#pseal').textContent='Draft, not yet submitted';$('#cres').innerHTML='';$('#cc').value='';
+ document.querySelectorAll('.fb-slot').forEach(s=>s.innerHTML='');track('demo_reset');location.hash='#submit';route()});
+
+function render(){renderGuide();renderQueue();renderFile();renderEmployer();prefillCode();renderFeedback()}
+preview();route();
+}
+</script>
+</body>
+</html>
